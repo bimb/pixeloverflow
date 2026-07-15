@@ -1,0 +1,108 @@
+.designer-page{
+    min-height:100vh;
+    background:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.designer-container{
+    width:min(1200px,90vw);
+}
+
+.designer-container h1{
+    font-size:42px;
+    font-weight:700;
+    margin:0 0 20px;
+}
+
+.designer-container p{
+    font-size:18px;
+}
+
+.pixel-grid{
+    display:grid;
+    grid-template-columns:repeat(8,36px);
+    gap:0;
+    width:max-content;
+    margin-top:40px;
+
+}
+
+.pixel-cell{
+    width:36px;
+    height:36px;
+    border:1px solid #e7e7e7;
+    background:white;
+    cursor:pointer;
+    transition:.12s;
+    padding:0;
+    border-radius: initial;
+}
+
+.pixel-cell:hover{
+    background:#efefef;
+}
+
+.pixel-cell.active{
+    background:#111;
+}
+
+.designer-layout{
+    display:grid;
+    grid-template-columns:420px 1fr;
+    gap:80px;
+    align-items:flex-start;
+}
+
+.designer-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:40px;
+
+}
+
+.character-list{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+}
+
+.character-list button{
+
+height:34px;
+
+}
+
+.character-list .active{
+
+background:#111;
+
+color:white;
+
+}
+
+.designer-workspace{
+
+display:grid;
+
+grid-template-columns:
+
+120px
+
+420px
+
+1fr;
+
+gap:60px;
+
+}
