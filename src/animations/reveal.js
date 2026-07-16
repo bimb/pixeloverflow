@@ -1,68 +1,93 @@
 import gsap from "gsap";
 
 import { random, randomPoint } from "../utils/math/random";
-import { buildGraph } from "../utils/math/buildGraph";
-import { propagate } from "./bfs";
 import { randomSeeds } from "../utils/math/randomSeeds";
 
-const TOTAL_REVEAL_TIME = 0.35;
+const TOTAL_REVEAL_TIME = 2.4;
 
 const MOVE_DURATION = 0.45;
 const ENERGY_DURATION = 0.12;
-const CORE_DELAY = 0.06;
+const CORE_DELAY = 0.08;
 
 export function createRevealTimeline(pixels) {
 
-  //------------------------------------------
+  //----------------------------------------
   // Timeline
-  //------------------------------------------
+  //----------------------------------------
 
   const tl = gsap.timeline({
     delay: 0.2
   });
 
-  //------------------------------------------
+  //----------------------------------------
   // Píxeles activos
-  //------------------------------------------
+  //----------------------------------------
 
-  const active = buildGraph(
+  const active = pixels.filter(pixel =>
 
-    pixels.filter(pixel =>
-
-      pixel.active &&
-      pixel.wrapper &&
-      pixel.energy &&
-      pixel.core
-
-    )
+    pixel.active &&
+    pixel.wrapper &&
+    pixel.energy &&
+    pixel.core
 
   );
 
   if (!active.length) return tl;
 
-  //------------------------------------------
-  // Semilla
-  //------------------------------------------
+  //----------------------------------------
+  // Semillas
+  //----------------------------------------
 
-  const seeds = randomSeeds(active, 1);
+  const seeds = randomSeeds(active, 3);
 
-  //------------------------------------------
-  // BFS
-  //------------------------------------------
+  //----------------------------------------
+  // Calcular orden de aparición
+  //----------------------------------------
 
-const {
-  waves,
-  maxLevel
-} = propagate(seeds);
+  const reveal = active.map(pixel => {
 
+    const distance = Math.min(
 
-  //------------------------------------------
+      ...seeds.map(seed =>
+
+        Math.hypot(
+
+          pixel.globalX - seed.globalX,
+          pixel.globalY - seed.globalY
+
+        )
+
+      )
+
+    );
+
+    return {
+
+      pixel,
+
+      value:
+
+        distance +
+
+        random(-1.5, 1.5)
+
+    };
+
+  });
+
+  //----------------------------------------
+  // Ordenar
+  //----------------------------------------
+
+  reveal.sort((a, b) => a.value - b.value);
+
+  //----------------------------------------
   // Estado inicial
-  //------------------------------------------
+  //----------------------------------------
 
-  active.forEach(pixel => {
+  reveal.forEach(({ pixel }) => {
 
-    const point = randomPoint(16);
+    const point = randomPoint(18);
 
     gsap.set(pixel.wrapper, {
 
@@ -78,6 +103,7 @@ const {
     gsap.set(pixel.energy, {
 
       opacity: 0,
+
       scale: .5
 
     });
@@ -85,56 +111,62 @@ const {
     gsap.set(pixel.core, {
 
       opacity: 0,
+
       scale: 1
 
     });
 
   });
 
-  //------------------------------------------
-  // Reveal
-  //------------------------------------------
+  //----------------------------------------
+  // Timeline
+  //----------------------------------------
 
-  const unreachable = active.filter(
-  pixel => !waves.has(pixel.id)
-);
-
-  active.forEach(pixel => {
-
-    const level =
-      waves.get(pixel.id)?.level ?? 0;
+  reveal.forEach(({ pixel }, index) => {
 
     const time =
-      (level / maxLevel) *
+      (index / reveal.length) *
       TOTAL_REVEAL_TIME;
 
-    //--------------------------------------
+    //------------------------------------
     // Energía
-    //--------------------------------------
+    //------------------------------------
 
     tl.fromTo(
 
       pixel.energy,
 
       {
+
         opacity: 0,
+
         scale: .5
+
       },
 
       {
+
         opacity: 1,
+
         scale: 1.3,
+
         duration: ENERGY_DURATION,
-        ease: "power2.out"
+
+        ease: "power2.out",
+
+        repeat: 1,
+
+        yoyo: true
+
       },
 
       time
 
     );
 
-    //--------------------------------------
+    //------------------------------------
     // Movimiento
-    //--------------------------------------
+    //------------------------------------
 
     tl.to(
 
@@ -143,6 +175,7 @@ const {
       {
 
         x: 0,
+
         y: 0,
 
         rotation: 0,
@@ -159,9 +192,9 @@ const {
 
     );
 
-    //--------------------------------------
+    //------------------------------------
     // Core
-    //--------------------------------------
+    //------------------------------------
 
     tl.to(
 
@@ -179,63 +212,31 @@ const {
 
     );
 
-    //--------------------------------------
-    // Apagar energía
-    //--------------------------------------
-
-    tl.to(
-
-      pixel.energy,
-
-      {
-
-        opacity: 0,
-
-        duration: .08
-
-      },
-
-      time + CORE_DELAY
-
-    );
-
-    //--------------------------------------
+    //------------------------------------
     // Bounce
-    //--------------------------------------
+    //------------------------------------
 
-    tl.to(
+    tl.fromTo(
 
       pixel.core,
 
       {
 
-        scale: 1.15,
-
-        duration: .05,
-
-        ease: "power2.out"
+        scale: 1.15
 
       },
-
-      time + CORE_DELAY
-
-    );
-
-    tl.to(
-
-      pixel.core,
 
       {
 
         scale: 1,
 
-        duration: .12,
+        duration: .18,
 
         ease: "back.out(2)"
 
       },
 
-      time + CORE_DELAY + .05
+      time + CORE_DELAY
 
     );
 
