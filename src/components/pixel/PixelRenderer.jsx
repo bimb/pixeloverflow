@@ -2,12 +2,10 @@ import PixelModule from "./PixelModule";
 import { matrixToPixels } from "../../utils/matrix";
 
 export default function PixelRenderer({
-  matrix = [],
-  pixelSize = 8,
-  characterIndex,
 
-  offsetX = 0,
-  offsetY = 0,
+  matrix = [],
+
+  pixelSize = 8
 
 }) {
 
@@ -15,31 +13,41 @@ export default function PixelRenderer({
 
   const cols = matrix[0].length;
 
-  const pixels = matrixToPixels(
-    matrix,
-    characterIndex,
-    offsetX,
-    offsetY
-  );
+  const pixels = matrixToPixels(matrix);
 
   return (
+
     <div
+
       className="pixel-renderer"
+
       style={{
+
         display: "grid",
-        gridTemplateColumns: `repeat(${cols}, ${pixelSize}px)`,
+
+        gridTemplateColumns:
+          `repeat(${cols}, ${pixelSize}px)`
+
       }}
+
     >
+
       {pixels.map(pixel => (
 
         <PixelModule
+
           key={pixel.id}
+
           pixel={pixel}
+
           size={pixelSize}
+
         />
 
       ))}
+
     </div>
+
   );
 
 }

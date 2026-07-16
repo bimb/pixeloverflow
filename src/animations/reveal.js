@@ -1,20 +1,29 @@
 import gsap from "gsap";
 
 import { random, randomPoint } from "../utils/math/random";
-
 import { buildGraph } from "../utils/math/buildGraph";
 import { propagate } from "./bfs";
 import { randomSeeds } from "../utils/math/randomSeeds";
 
+const TOTAL_REVEAL_TIME = 0.35;
+
+const MOVE_DURATION = 0.45;
+const ENERGY_DURATION = 0.12;
+const CORE_DELAY = 0.06;
+
 export function createRevealTimeline(pixels) {
+
+  //------------------------------------------
+  // Timeline
+  //------------------------------------------
 
   const tl = gsap.timeline({
     delay: 0.2
   });
 
-  //----------------------------------------
-  // Activos
-  //----------------------------------------
+  //------------------------------------------
+  // Píxeles activos
+  //------------------------------------------
 
   const active = buildGraph(
 
@@ -22,8 +31,8 @@ export function createRevealTimeline(pixels) {
 
       pixel.active &&
       pixel.wrapper &&
-      pixel.core &&
-      pixel.energy
+      pixel.energy &&
+      pixel.core
 
     )
 
@@ -31,45 +40,45 @@ export function createRevealTimeline(pixels) {
 
   if (!active.length) return tl;
 
-  //----------------------------------------
-  // Semillas
-  //----------------------------------------
+  //------------------------------------------
+  // Semilla
+  //------------------------------------------
 
-  const seeds = randomSeeds(active, 3);
+  const seeds = randomSeeds(active, 1);
 
-  //----------------------------------------
+  //------------------------------------------
   // BFS
-  //----------------------------------------
+  //------------------------------------------
 
-  const waves = propagate(seeds);
+const {
+  waves,
+  maxLevel
+} = propagate(seeds);
 
-  //----------------------------------------
+
+  //------------------------------------------
   // Estado inicial
-  //----------------------------------------
+  //------------------------------------------
 
   active.forEach(pixel => {
 
-    const level = waves.get(pixel.id)?.level ?? 0;
-
-    const point = randomPoint(
-      18 + level * 1.5
-    );
+    const point = randomPoint(16);
 
     gsap.set(pixel.wrapper, {
 
       x: point.x,
       y: point.y,
 
-      rotation: random(-35, 35),
+      rotation: random(-25, 25),
 
-      scale: random(.2, .45)
+      scale: .25
 
     });
 
     gsap.set(pixel.energy, {
 
       opacity: 0,
-      scale: .7
+      scale: .5
 
     });
 
@@ -82,51 +91,26 @@ export function createRevealTimeline(pixels) {
 
   });
 
-  //----------------------------------------
+  //------------------------------------------
   // Reveal
-  //----------------------------------------
+  //------------------------------------------
+
+  const unreachable = active.filter(
+  pixel => !waves.has(pixel.id)
+);
 
   active.forEach(pixel => {
 
-    const level = waves.get(pixel.id)?.level ?? 0;
+    const level =
+      waves.get(pixel.id)?.level ?? 0;
 
-    const time = level * .045;
+    const time =
+      (level / maxLevel) *
+      TOTAL_REVEAL_TIME;
 
-    //------------------------------------
-    // Vecinos
-    //------------------------------------
-
-    pixel.neighbors.forEach((neighbor, i) => {
-
-      if (!neighbor.energy) return;
-
-      tl.fromTo(
-
-        neighbor.energy,
-
-        {
-          opacity: 0,
-          scale: .6
-        },
-
-        {
-          opacity: .45,
-          scale: 1,
-          duration: .05,
-          repeat: 1,
-          yoyo: true,
-          ease: "power1.out"
-        },
-
-        time - .05 + i * .006
-
-      );
-
-    });
-
-    //------------------------------------
+    //--------------------------------------
     // Energía
-    //------------------------------------
+    //--------------------------------------
 
     tl.fromTo(
 
@@ -134,13 +118,13 @@ export function createRevealTimeline(pixels) {
 
       {
         opacity: 0,
-        scale: .6
+        scale: .5
       },
 
       {
         opacity: 1,
-        scale: 1.25,
-        duration: .08,
+        scale: 1.3,
+        duration: ENERGY_DURATION,
         ease: "power2.out"
       },
 
@@ -148,9 +132,9 @@ export function createRevealTimeline(pixels) {
 
     );
 
-    //------------------------------------
+    //--------------------------------------
     // Movimiento
-    //------------------------------------
+    //--------------------------------------
 
     tl.to(
 
@@ -165,7 +149,7 @@ export function createRevealTimeline(pixels) {
 
         scale: 1,
 
-        duration: random(.35, .45),
+        duration: MOVE_DURATION,
 
         ease: "expo.out"
 
@@ -175,9 +159,9 @@ export function createRevealTimeline(pixels) {
 
     );
 
-    //------------------------------------
+    //--------------------------------------
     // Core
-    //------------------------------------
+    //--------------------------------------
 
     tl.to(
 
@@ -191,13 +175,13 @@ export function createRevealTimeline(pixels) {
 
       },
 
-      "<+=.08"
+      time + CORE_DELAY
 
     );
 
-    //------------------------------------
+    //--------------------------------------
     // Apagar energía
-    //------------------------------------
+    //--------------------------------------
 
     tl.to(
 
@@ -211,13 +195,13 @@ export function createRevealTimeline(pixels) {
 
       },
 
-      "<"
+      time + CORE_DELAY
 
     );
 
-    //------------------------------------
+    //--------------------------------------
     // Bounce
-    //------------------------------------
+    //--------------------------------------
 
     tl.to(
 
@@ -225,7 +209,7 @@ export function createRevealTimeline(pixels) {
 
       {
 
-        scale: 1.18,
+        scale: 1.15,
 
         duration: .05,
 
@@ -233,7 +217,7 @@ export function createRevealTimeline(pixels) {
 
       },
 
-      "<"
+      time + CORE_DELAY
 
     );
 
@@ -247,9 +231,11 @@ export function createRevealTimeline(pixels) {
 
         duration: .12,
 
-        ease: "back.out(3)"
+        ease: "back.out(2)"
 
-      }
+      },
+
+      time + CORE_DELAY + .05
 
     );
 

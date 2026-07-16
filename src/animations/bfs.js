@@ -3,8 +3,13 @@ export function propagate(seeds) {
   const queue = [...seeds];
 
   const visited = new Set();
-
   const waves = new Map();
+
+  let maxLevel = 0;
+
+  //----------------------------------------
+  // Semillas
+  //----------------------------------------
 
   seeds.forEach(seed => {
 
@@ -17,11 +22,15 @@ export function propagate(seeds) {
 
   });
 
+  //----------------------------------------
+  // BFS
+  //----------------------------------------
+
   while (queue.length) {
 
     const pixel = queue.shift();
 
-    const { level } = waves.get(pixel.id);
+    const current = waves.get(pixel.id);
 
     pixel.neighbors.forEach(neighbor => {
 
@@ -29,8 +38,12 @@ export function propagate(seeds) {
 
       visited.add(neighbor.id);
 
+      const level = current.level + 1;
+
+      maxLevel = Math.max(maxLevel, level);
+
       waves.set(neighbor.id, {
-        level: level + 1,
+        level,
         parent: pixel
       });
 
@@ -40,6 +53,9 @@ export function propagate(seeds) {
 
   }
 
-  return waves;
+  return {
+    waves,
+    maxLevel
+  };
 
 }

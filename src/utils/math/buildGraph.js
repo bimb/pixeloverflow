@@ -1,3 +1,17 @@
+
+const DIRECTIONS = [
+  [-1, 0],
+  [ 1, 0],
+  [ 0,-1],
+  [ 0, 1],
+
+  // Diagonales
+  [-1,-1],
+  [ 1,-1],
+  [-1, 1],
+  [ 1, 1],
+];
+
 export function buildGraph(pixels) {
 
   const active = pixels.filter(pixel => pixel.active);
@@ -5,7 +19,7 @@ export function buildGraph(pixels) {
   const grid = new Map();
 
   //----------------------------------------
-  // Índice global
+  // Índice
   //----------------------------------------
 
   active.forEach(pixel => {
@@ -19,46 +33,47 @@ export function buildGraph(pixels) {
 
   });
 
-  //----------------------------------------
-  // Vecindad (8 direcciones)
-  //----------------------------------------
+//----------------------------------------
+// Conectar por distancia
+//----------------------------------------
 
-  const directions = [
-    [-1, 0],
-    [ 1, 0],
-    [ 0,-1],
-    [ 0, 1],
+const MAX_DISTANCE = 1.5;
 
-    [-1,-1],
-    [ 1,-1],
-    [-1, 1],
-    [ 1, 1],
-  ];
+active.forEach(pixel => {
 
-  //----------------------------------------
-  // Conectar
-  //----------------------------------------
+  pixel.neighbors = [];
 
-  active.forEach(pixel => {
+  active.forEach(other => {
 
-    directions.forEach(([dx, dy]) => {
+    if (pixel === other) return;
 
-      const neighbor = grid.get(
-        `${pixel.globalX + dx},${pixel.globalY + dy}`
-      );
+    const distance = Math.hypot(
+      pixel.globalX - other.globalX,
+      pixel.globalY - other.globalY
+    );
 
-      if (neighbor) {
-        pixel.neighbors.push(neighbor);
-      }
-
-    });
+    if (distance <= MAX_DISTANCE) {
+      pixel.neighbors.push(other);
+    }
 
   });
 
-  connectCharacters(active);
+});
+
+  //----------------------------------------
+  // Puentes entre letras
+  //----------------------------------------
+
+  let edges = 0;
+
+active.forEach(pixel => {
+  edges += pixel.neighbors.length;
+});
+
+
 
   return active;
 
-}
 
-import { connectCharacters } from "./connectCharacters";
+
+}

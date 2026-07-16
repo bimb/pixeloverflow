@@ -1,6 +1,6 @@
 export function randomSeeds(
   active,
-  count = 3
+  count = 1
 ) {
 
   const available = [...active];

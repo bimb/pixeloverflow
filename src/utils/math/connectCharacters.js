@@ -1,17 +1,6 @@
-function distance(a, b) {
-  return Math.hypot(
-    a.globalX - b.globalX,
-    a.globalY - b.globalY
-  );
-}
-
 export function connectCharacters(pixels) {
 
   const characters = new Map();
-
-  //----------------------------------
-  // Agrupar por letra
-  //----------------------------------
 
   pixels.forEach(pixel => {
 
@@ -29,44 +18,45 @@ export function connectCharacters(pixels) {
 
   const groups = [...characters.values()];
 
-  //----------------------------------
-  // Conectar letra con letra
-  //----------------------------------
-
   for (let i = 0; i < groups.length - 1; i++) {
 
     const current = groups[i];
     const next = groups[i + 1];
 
-    let bestA = null;
-    let bestB = null;
-    let bestDistance = Infinity;
+    //------------------------------------
+    // Más a la derecha
+    //------------------------------------
 
-    current.forEach(a => {
+    const right = current.reduce((best, pixel) => {
 
-      next.forEach(b => {
+      if (!best) return pixel;
 
-        const d = distance(a, b);
+      if (pixel.globalX > best.globalX) return pixel;
 
-        if (d < bestDistance) {
+      return best;
 
-          bestDistance = d;
+    }, null);
 
-          bestA = a;
-          bestB = b;
+    //------------------------------------
+    // Más a la izquierda
+    //------------------------------------
 
-        }
+    const left = next.reduce((best, pixel) => {
 
-      });
+      if (!best) return pixel;
 
-    });
+      if (pixel.globalX < best.globalX) return pixel;
 
-    if (bestA && bestB) {
+      return best;
 
-      bestA.neighbors.push(bestB);
-      bestB.neighbors.push(bestA);
+    }, null);
 
-    }
+    //------------------------------------
+
+    if (!right || !left) continue;
+
+    right.neighbors.push(left);
+    left.neighbors.push(right);
 
   }
 

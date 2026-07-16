@@ -1,9 +1,4 @@
-export function matrixToPixels(
-  matrix,
-  characterIndex,
-  offsetX = 0,
-  offsetY = 0
-) {
+export function matrixToPixels(matrix) {
 
   const pixels = [];
 
@@ -13,32 +8,30 @@ export function matrixToPixels(
 
       pixels.push({
 
-        id: `${characterIndex}-${x}-${y}`,
+        id: `${x}-${y}`,
 
-        // Coordenadas locales
         x,
         y,
 
-        // Coordenadas globales dentro de la palabra
-        globalX: x + offsetX,
-        globalY: y + offsetY,
+        globalX: x,
+        globalY: y,
 
         active: Boolean(value),
 
         neighbors: [],
 
         revealed: false,
-        delay: 0,
 
         opacity: 0,
         scale: 0,
+
         rotation: 0,
 
         offsetX: 0,
         offsetY: 0,
 
         velocityX: 0,
-        velocityY: 0,
+        velocityY: 0
 
       });
 
