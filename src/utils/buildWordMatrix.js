@@ -1,42 +1,49 @@
 import { pixelFont } from "../data/pixelFont";
+import { PIXEL } from "../theme";
 
-const LETTER_WIDTH = 8;
-const LETTER_GAP = 1;
-const LETTER_HEIGHT = 8;
+export const FONT = {
+    letterWidth: 8,
+    letterHeight: 8
+};
+
+export function getWordColumns(text) {
+
+    return (
+        text.length * FONT.letterWidth +
+        (text.length - 1) * PIXEL.letterGap
+    );
+
+}
 
 export function buildWordMatrix(text) {
 
-  const rows = Array.from(
-    { length: LETTER_HEIGHT },
-    () => []
-  );
+    const rows = Array.from(
+        { length: FONT.letterHeight },
+        () => []
+    );
 
-  [...text].forEach((character, index) => {
+    [...text].forEach((character, index) => {
 
-    const matrix =
-      pixelFont[character] ||
-      pixelFont["?"];
+        const matrix =
+            pixelFont[character] ??
+            pixelFont["?"];
 
-    matrix.forEach((row, y) => {
+        matrix.forEach((row, y) => {
 
-      // Agregar la letra
-      rows[y].push(...row);
+            rows[y].push(...row);
 
-      // Espacio entre letras
-      if (index < text.length - 1) {
+            if (index < text.length - 1) {
 
-        rows[y].push(
-          ...Array(LETTER_GAP).fill(0)
-        );
+                rows[y].push(
+                    ...Array(PIXEL.letterGap).fill(0)
+                );
 
-      }
+            }
+
+        });
 
     });
 
-  });
-
-  
-
-  return rows;
+    return rows;
 
 }

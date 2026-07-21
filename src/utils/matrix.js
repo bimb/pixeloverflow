@@ -8,30 +8,45 @@ export function matrixToPixels(matrix) {
 
       pixels.push({
 
-        id: `${x}-${y}`,
+          //--------------------------------------------------
+          // Identidad
+          //--------------------------------------------------
 
-        x,
-        y,
+          id: `${x}-${y}`,
 
-        globalX: x,
-        globalY: y,
+          active: Boolean(value),
 
-        active: Boolean(value),
+          //--------------------------------------------------
+          // Posición
+          //--------------------------------------------------
 
-        neighbors: [],
+          x,
+          y,
 
-        revealed: false,
+          globalX: x,
+          globalY: y,
 
-        opacity: 0,
-        scale: 0,
+          //--------------------------------------------------
+          // Grafo
+          //--------------------------------------------------
 
-        rotation: 0,
+          neighbors: [],
 
-        offsetX: 0,
-        offsetY: 0,
+          //--------------------------------------------------
+          // Estado
+          //--------------------------------------------------
 
-        velocityX: 0,
-        velocityY: 0
+          revealed: false,
+
+          opacity: 0,
+          scale: 0,
+          rotation: 0,
+
+          offsetX: 0,
+          offsetY: 0,
+
+          velocityX: 0,
+          velocityY: 0
 
       });
 

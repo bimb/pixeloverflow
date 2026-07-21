@@ -1,10 +1,10 @@
 import PixelModule from "./PixelModule";
 import { matrixToPixels } from "../../utils/matrix";
+import { useMemo } from "react";
 
 export default function PixelRenderer({
 
   matrix = [],
-
   pixelSize = 8
 
 }) {
@@ -13,36 +13,28 @@ export default function PixelRenderer({
 
   const cols = matrix[0].length;
 
-  const pixels = matrixToPixels(matrix);
+  const pixels = useMemo(
+      () => matrixToPixels(matrix),
+      [matrix]
+  );
 
   return (
 
     <div
-
-      className="pixel-renderer"
-
-      style={{
-
-        display: "grid",
-
-        gridTemplateColumns:
-          `repeat(${cols}, ${pixelSize}px)`
-
-      }}
-
+        className="pixel-renderer"
+        style={{
+            gridTemplateColumns: `repeat(${cols}, ${pixelSize}px)`,
+            gridAutoRows: `${pixelSize}px`
+        }}
     >
 
       {pixels.map(pixel => (
 
-        <PixelModule
-
-          key={pixel.id}
-
-          pixel={pixel}
-
-          size={pixelSize}
-
-        />
+          <PixelModule
+              key={`${pixel.id}-${cols}-${matrix.length}`}
+              pixel={pixel}
+              size={pixelSize}
+          />
 
       ))}
 

@@ -2,6 +2,7 @@ import gsap from "gsap";
 
 import { random, randomPoint } from "../utils/math/random";
 import { randomSeeds } from "../utils/math/randomSeeds";
+import { COLORS } from "../theme/colors";
 
 const TOTAL_REVEAL_TIME = 2.4;
 
@@ -104,17 +105,17 @@ export function createRevealTimeline(pixels) {
 
       opacity: 0,
 
-      scale: .5
+      scale: .5,
+
+      backgroundColor: COLORS.energy
 
     });
 
     gsap.set(pixel.core, {
-
       opacity: 0,
-
-      scale: 1
-
+      backgroundColor: COLORS.plasma
     });
+
 
   });
 
@@ -128,41 +129,69 @@ export function createRevealTimeline(pixels) {
       (index / reveal.length) *
       TOTAL_REVEAL_TIME;
 
-    //------------------------------------
-    // Energía
-    //------------------------------------
+  //------------------------------------
+  // Energía
+  //------------------------------------
 
-    tl.fromTo(
+  tl.to(
 
-      pixel.energy,
+    pixel.energy,
 
-      {
+    {
 
-        opacity: 0,
+      opacity: 1,
 
-        scale: .5
+      scale: 1.3,
 
-      },
+      backgroundColor: COLORS.energy,
 
-      {
+      duration: ENERGY_DURATION * .5,
 
-        opacity: 1,
+      ease: "power2.out"
 
-        scale: 1.3,
+    },
 
-        duration: ENERGY_DURATION,
+    time
 
-        ease: "power2.out",
+  );
 
-        repeat: 1,
+  tl.to(
 
-        yoyo: true
+    pixel.energy,
 
-      },
+    {
 
-      time
+      backgroundColor: COLORS.plasma,
 
-    );
+      duration: ENERGY_DURATION * .25,
+
+      ease: "none"
+
+    },
+
+    ">"
+
+  );
+
+  tl.to(
+
+    pixel.energy,
+
+    {
+
+      opacity: 0,
+
+      scale: 1,
+
+      duration: ENERGY_DURATION * .25,
+
+      ease: "power1.in"
+
+    },
+
+    ">"
+
+  );
 
     //------------------------------------
     // Movimiento
@@ -197,19 +226,14 @@ export function createRevealTimeline(pixels) {
     //------------------------------------
 
     tl.to(
-
       pixel.core,
-
       {
-
         opacity: 1,
-
-        duration: .04
-
+        backgroundColor: COLORS.core,
+        duration: 0.12,
+        ease: "power1.out"
       },
-
       time + CORE_DELAY
-
     );
 
     //------------------------------------

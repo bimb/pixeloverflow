@@ -1,69 +1,55 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
+
 import { useHero } from "./HeroProvider";
+
 import PixelText from "../pixel/PixelText";
 
-const LETTER_WIDTH = 8;
-const LETTER_GAP = 1;
-const MAX_PIXEL_SIZE = 12;
-const MIN_PIXEL_SIZE = 4;
+import useResponsivePixelSize from "../../hooks/useResponsivePixelSize";
 
-export default function PixelLogo() {
+export default function PixelLogo({
 
-  const { finishRegistration } = useHero();
+    text = "pixeloverflow"
 
-  const text = "pixeloverflow";
+}) {
 
-  const [pixelSize, setPixelSize] = useState(MAX_PIXEL_SIZE);
+    const { finishRegistration } = useHero();
 
-  useEffect(() => {
+    const containerRef = useRef(null);
 
-    const updateSize = () => {
+    const { pixelSize, multiline } =
+        useResponsivePixelSize(containerRef, text);
 
-      const availableWidth = window.innerWidth * 0.9;
+    useEffect(() => {
 
-      const totalColumns =
-        (text.length * LETTER_WIDTH) +
-        ((text.length - 1) * LETTER_GAP);
+        const frame = requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                finishRegistration();
+            });
+        });
 
-      const size = Math.floor(
-        availableWidth / totalColumns
-      );
+        return () => cancelAnimationFrame(frame);
 
-      setPixelSize(
-        Math.max(
-          MIN_PIXEL_SIZE,
-          Math.min(MAX_PIXEL_SIZE, size)
-        )
-      );
+    }, [finishRegistration]);
 
-    };
+    return (
 
-    updateSize();
+        <div
+            ref={containerRef}
+            className="pixel-logo"
+        >
 
-    window.addEventListener("resize", updateSize);
+            <PixelText
+                text={text}
+                lines={
+                    multiline
+                        ? ["pixel", "overflow"]
+                        : undefined
+                }
+                size={pixelSize}
+            />
 
-    return () =>
-      window.removeEventListener("resize", updateSize);
+        </div>
 
-  }, []);
-
-  useEffect(() => {
-
-    const frame = requestAnimationFrame(() => {
-      finishRegistration();
-    });
-
-    return () => cancelAnimationFrame(frame);
-
-  }, [finishRegistration]);
-
-  return (
-    <div className="pixel-logo">
-      <PixelText
-        text={text}
-        size={pixelSize}
-      />
-    </div>
-  );
+    );
 
 }
