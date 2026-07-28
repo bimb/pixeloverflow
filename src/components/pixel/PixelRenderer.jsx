@@ -7,6 +7,7 @@ export default function PixelRenderer({
   pixelSize = 8,
   Module = HeroPixelModule,
   idPrefix = "",
+  stateKey = "",
 }) {
 
   if (!matrix.length) return null;
@@ -30,11 +31,15 @@ const pixels = useMemo(
 
       {pixels.map(pixel => (
 
-        <Module
-            key={`${pixel.id}-${cols}-${matrix.length}`}
-            pixel={pixel}
-            size={pixelSize}
-        />
+<Module
+
+    key={`${stateKey}-${pixel.id}`}
+
+    pixel={pixel}
+
+    size={pixelSize}
+
+/>
 
       ))}
 
