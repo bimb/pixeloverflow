@@ -20,24 +20,19 @@ body {
 }
 
 .site-header {
-  max-width: initial;
-  margin: 0 auto;
-  padding: 20px 20px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  display: none;
-}
-
-.brand {
-  color: white;
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 1.1rem;
+    position: absolute;
+    max-width: initial;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    width: 100%;
+    z-index: 10;
 }
 
 .site-nav {
-  display: flex;
+  display: none;
   gap: 16px;
 }
 
@@ -45,6 +40,51 @@ body {
   color: #e2e8f0;
   text-decoration: none;
   font-weight: 600;
+}
+
+/*--------------------------------------------------
+MENU
+--------------------------------------------------*/
+
+.menu-toggle{
+    margin:4px;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    cursor:pointer;
+}
+
+.menu-icon{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.menu-line{
+    display:flex;
+}
+
+.menu-line .pixel-renderer{
+    display:grid;
+    width:max-content;
+    margin:0;
+}
+
+.menu-pixel{
+    position:relative;
+    width:4px;
+    height:4px;
+    overflow:visible;
+    transform-origin:center;
+    will-change:transform, opacity;
+}
+
+.menu-core{
+    position:absolute;
+    inset:0;
+    border-radius:0;
+    pointer-events:none;
 }
 
 .page-shell {
@@ -225,6 +265,45 @@ input {
   color: #e2e8f0;
 }
 
+/* Gutenberg core blocks returned by the WordPress REST API. */
+.blog-entry .wp-block-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.blog-entry .wp-block-column {
+  flex: 1 1 0;
+  min-width: min(100%, 16rem);
+}
+
+.blog-entry .wp-block-columns > .wp-block-column > :first-child {
+  margin-top: 0;
+}
+
+.blog-entry .wp-block-columns > .wp-block-column > :last-child {
+  margin-bottom: 0;
+}
+
+.blog-entry .wp-block-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.blog-entry .wp-block-quote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid #25dffa;
+}
+
+.blog-entry .wp-block-separator {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 2rem 0;
+}
+
 .hero{
     position:relative;
     width:100%;
@@ -283,7 +362,44 @@ input {
   }
 
   .site-header {
-    flex-direction: column;
-    gap: 12px;
+    padding: 12px 20px 0;
+    align-items: flex-end;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 20px;
+    left: 20px;
+    display: grid;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.96);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: max-height 220ms ease, opacity 180ms ease, transform 180ms ease, padding 220ms ease;
+  }
+
+  .site-nav.is-open {
+    max-height: 220px;
+    padding: 8px 16px;
+    border-color: rgba(255, 255, 255, 0.12);
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .site-nav a {
+    padding: 12px 0;
+  }
+
+  .blog-entry .wp-block-columns {
+    gap: 1.25rem;
+  }
+
+  .blog-entry .wp-block-column {
+    flex-basis: 100%;
   }
 }

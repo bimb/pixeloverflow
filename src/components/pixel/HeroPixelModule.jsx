@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useHero } from "../home/HeroProvider";
 
-export default function PixelModule({
+export default function HeroPixelModule({
   pixel,
   size = 12
 }) {

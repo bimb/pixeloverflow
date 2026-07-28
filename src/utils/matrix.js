@@ -1,4 +1,4 @@
-export function matrixToPixels(matrix) {
+export function matrixToPixels(matrix, prefix = "") {
 
   const pixels = [];
 
@@ -12,7 +12,7 @@ export function matrixToPixels(matrix) {
           // Identidad
           //--------------------------------------------------
 
-          id: `${x}-${y}`,
+          id: `${prefix}${x}-${y}`,
 
           active: Boolean(value),
 
