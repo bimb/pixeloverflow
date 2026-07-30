@@ -1,17 +1,32 @@
 import { useEffect } from "react";
 import { useMenu } from "./MenuContext";
-import { revealMenu } from "./menuAnimations";
+import {
+  revealMenu,
+  animateToClose,
+  animateToMenu,
+} from "./menuAnimations";
 
-export default function MenuReveal() {
+export default function MenuReveal({ open }) {
+
   const { getPixels } = useMenu();
 
-useEffect(() => {
-  const timer = setTimeout(() => {
+  // Intro
+  useEffect(() => {
     revealMenu(getPixels());
-  }, 100);
+  }, []);
 
-  return () => clearTimeout(timer);
-}, [getPixels]);
+  // Morph
+  useEffect(() => {
+
+    const pixels = getPixels();
+
+    if (open) {
+      animateToClose(pixels);
+    } else {
+      animateToMenu(pixels);
+    }
+
+  }, [open]);
 
   return null;
 }

@@ -58,7 +58,6 @@ MENU
 .menu-icon{
     display:flex;
     flex-direction:column;
-    gap:2px;
 }
 
 .menu-line{
@@ -85,6 +84,16 @@ MENU
     inset:0;
     border-radius:0;
     pointer-events:none;
+}
+
+.menu-icon{
+    position:relative;
+    width: 18px;
+}
+
+.menu-state{
+    position:absolute;
+    inset:0;
 }
 
 .page-shell {

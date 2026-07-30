@@ -1,26 +1,39 @@
-import MenuLine from "./MenuLine";
 import { menuLines, menuClose } from "./menuData";
 import MenuReveal from "./MenuReveal";
+import PixelRenderer from "../pixel/PixelRenderer";
+import MenuPixelModule from "./MenuPixelModule";
 
 export default function MenuIcon({ open }) {
 
-  const lines = open ? menuClose : menuLines;
-
-
   return (
-<div
-  key={open ? "close" : "menu"}
-  className={`menu-icon ${open ? "is-open" : ""}`}
->
-  <MenuReveal open={open} />
+    <div className="menu-icon">
 
-  {lines.map((line, index) => (
-    <MenuLine
-      key={index}
-      matrix={line}
-      idPrefix={`line-${index}-`}
-    />
-  ))}
-</div>
+      <div className="menu-state menu-state-menu">
+        {menuLines.map((matrix, index) => (
+<PixelRenderer
+  key={`menu-${index}`}
+  matrix={matrix}
+  pixelSize={4}
+  Module={MenuPixelModule}
+  idPrefix={`menu-${index}`}
+/>
+        ))}
+      </div>
+
+      <div className="menu-state menu-state-close">
+        {menuClose.map((matrix, index) => (
+<PixelRenderer
+  key={`close-${index}`}
+  matrix={matrix}
+  pixelSize={4}
+  Module={MenuPixelModule}
+  idPrefix={`close-${index}`}
+/>
+        ))}
+      </div>
+
+      <MenuReveal open={open} />
+
+    </div>
   );
 }

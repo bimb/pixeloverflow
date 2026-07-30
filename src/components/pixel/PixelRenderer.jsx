@@ -7,17 +7,25 @@ export default function PixelRenderer({
   pixelSize = 8,
   Module = HeroPixelModule,
   idPrefix = "",
-  stateKey = "",
 }) {
 
   if (!matrix.length) return null;
 
   const cols = matrix[0].length;
 
-const pixels = useMemo(
-    () => matrixToPixels(matrix, idPrefix),
-    [matrix, idPrefix]
-);
+const pixels = useMemo(() => {
+
+  if (!matrix?.length) return [];
+
+  // Ya es un layout de píxeles
+  if (matrix[0]?.id) {
+    return matrix;
+  }
+
+  // Es una matriz tradicional (Hero)
+  return matrixToPixels(matrix, idPrefix);
+
+}, [matrix, idPrefix]);
 
   return (
 
@@ -33,7 +41,7 @@ const pixels = useMemo(
 
 <Module
 
-    key={`${stateKey}-${pixel.id}`}
+    key={pixel.id}
 
     pixel={pixel}
 

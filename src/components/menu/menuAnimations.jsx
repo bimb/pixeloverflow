@@ -46,3 +46,59 @@ tl.to(pixels, {
 });
 
 }
+
+export function animateToClose() {
+
+  gsap.to(".menu-state-menu", {
+    opacity: 0,
+    scale: 0.75,
+    rotation: -15,
+    duration: 0.25,
+    ease: "power2.out"
+  });
+
+  gsap.fromTo(
+    ".menu-state-close",
+    {
+      opacity: 0,
+      scale: 1.25,
+      rotation: 15
+    },
+    {
+      opacity: 1,
+      scale: 1,
+      rotation: 0,
+      duration: 0.35,
+      ease: "power2.out"
+    }
+  );
+
+}
+
+export function animateToMenu() {
+
+  gsap.to(".menu-state-close", {
+    opacity: 0,
+    scale: 0.75,
+    rotation: 15,
+    duration: 0.25,
+    ease: "power2.out"
+  });
+
+  gsap.fromTo(
+    ".menu-state-menu",
+    {
+      opacity: 0,
+      scale: 1.25,
+      rotation: -15
+    },
+    {
+      opacity: 1,
+      scale: 1,
+      rotation: 0,
+      duration: 0.35,
+      ease: "power2.out"
+    }
+  );
+
+}

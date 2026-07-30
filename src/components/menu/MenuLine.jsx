@@ -9,7 +9,7 @@ export default function MenuLine({ matrix, idPrefix }) {
     pixelSize={4}
     Module={MenuPixelModule}
     idPrefix={idPrefix}
-    stateKey={open ? "close" : "menu"}
+
 />
     </div>
   );
